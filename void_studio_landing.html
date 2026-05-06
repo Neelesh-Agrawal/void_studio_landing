@@ -1,0 +1,220 @@
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+#vd{background:#0a0a0a;color:#f0f0f0;font-family:'Inter',sans-serif;overflow:hidden;}
+
+.vd-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem 2.5rem;
+  border-bottom:1px solid #1a1a1a;
+}
+.vd-logo{font-family:'Archivo Black',sans-serif;font-size:18px;color:#f0f0f0;letter-spacing:-0.02em;}
+.vd-nav-links{display:flex;gap:2rem;}
+.vd-nav-links a{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.15em;color:#444;text-decoration:none;text-transform:uppercase;}
+.vd-nav-links a:hover{color:#f0f0f0;}
+.vd-nav-btn{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.15em;color:#0a0a0a;background:#f0f0f0;border:none;padding:8px 18px;cursor:pointer;text-transform:uppercase;}
+.vd-nav-btn:hover{background:#ccc;}
+
+.vd-hero{
+  padding:5rem 2.5rem 4rem;
+  border-bottom:1px solid #1a1a1a;
+  position:relative;
+}
+.vd-hero-tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.25em;color:#333;text-transform:uppercase;margin-bottom:2rem;}
+.vd-hero-h{font-family:'Archivo Black',sans-serif;font-size:clamp(48px,8vw,88px);line-height:0.95;letter-spacing:-0.03em;color:#f0f0f0;margin-bottom:2.5rem;}
+.vd-hero-h span{color:#1a1a1a;-webkit-text-stroke:1px #333;}
+.vd-hero-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;}
+.vd-hero-sub{font-size:13px;color:#444;line-height:1.8;max-width:340px;font-weight:300;}
+.vd-hero-cta{display:flex;gap:12px;align-items:center;}
+.vd-btn-primary{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.15em;color:#0a0a0a;background:#f0f0f0;border:none;padding:12px 24px;cursor:pointer;text-transform:uppercase;}
+.vd-btn-primary:hover{background:#ccc;}
+.vd-btn-ghost{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.15em;color:#444;background:transparent;border:1px solid #222;padding:12px 24px;cursor:pointer;text-transform:uppercase;}
+.vd-btn-ghost:hover{border-color:#444;color:#888;}
+.vd-hero-num{position:absolute;top:2rem;right:2.5rem;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.2em;color:#1f1f1f;text-transform:uppercase;}
+
+.vd-ticker{
+  padding:0.75rem 2.5rem;
+  border-bottom:1px solid #1a1a1a;
+  display:flex;gap:3rem;overflow:hidden;
+}
+.vd-tick-item{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#2a2a2a;text-transform:uppercase;white-space:nowrap;}
+
+.vd-work{padding:3rem 2.5rem;border-bottom:1px solid #1a1a1a;}
+.vd-section-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.25em;color:#333;text-transform:uppercase;margin-bottom:2rem;}
+.vd-work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1a1a1a;}
+.vd-work-item{background:#0a0a0a;padding:2rem 1.5rem;cursor:pointer;transition:background 0.15s;}
+.vd-work-item:hover{background:#111;}
+.vd-work-num{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#2a2a2a;margin-bottom:3rem;}
+.vd-work-title{font-family:'Archivo Black',sans-serif;font-size:20px;color:#f0f0f0;line-height:1.1;margin-bottom:0.75rem;letter-spacing:-0.02em;}
+.vd-work-cat{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#333;text-transform:uppercase;}
+
+.vd-split{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #1a1a1a;}
+.vd-split-left{padding:3rem 2.5rem;border-right:1px solid #1a1a1a;}
+.vd-split-right{padding:3rem 2.5rem;}
+.vd-big-stat{font-family:'Archivo Black',sans-serif;font-size:72px;color:#f0f0f0;line-height:1;letter-spacing:-0.04em;margin-bottom:0.5rem;}
+.vd-stat-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.2em;color:#333;text-transform:uppercase;margin-bottom:2rem;}
+.vd-services{display:flex;flex-direction:column;gap:0;}
+.vd-service-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:0.5px solid #1a1a1a;}
+.vd-service-row:last-child{border-bottom:none;}
+.vd-service-name{font-size:13px;color:#888;font-weight:300;}
+.vd-service-arrow{font-family:'Space Mono',monospace;font-size:10px;color:#2a2a2a;}
+.vd-service-row:hover .vd-service-name{color:#f0f0f0;}
+.vd-service-row:hover .vd-service-arrow{color:#f0f0f0;}
+
+.vd-marquee-wrap{padding:1.5rem 0;border-bottom:1px solid #1a1a1a;overflow:hidden;}
+.vd-marquee{display:flex;gap:3rem;animation:marquee 18s linear infinite;width:max-content;}
+.vd-marquee-item{font-family:'Archivo Black',sans-serif;font-size:13px;color:#1a1a1a;text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap;}
+.vd-marquee-dot{color:#333;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+.vd-cta-block{
+  padding:4rem 2.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem;
+  border-bottom:1px solid #1a1a1a;
+}
+.vd-cta-h{font-family:'Archivo Black',sans-serif;font-size:clamp(28px,5vw,48px);color:#f0f0f0;line-height:1.05;letter-spacing:-0.02em;max-width:480px;}
+.vd-cta-h span{color:#1a1a1a;-webkit-text-stroke:1px #333;}
+
+.vd-footer{
+  padding:1.5rem 2.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.vd-footer-left{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#2a2a2a;text-transform:uppercase;}
+.vd-footer-right{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.15em;color:#2a2a2a;text-transform:uppercase;}
+</style>
+
+<div id="vd">
+
+  <nav class="vd-nav">
+    <div class="vd-logo">VOID</div>
+    <div class="vd-nav-links">
+      <a href="#">Work</a>
+      <a href="#">Studio</a>
+      <a href="#">Process</a>
+      <a href="#">Contact</a>
+    </div>
+    <button class="vd-nav-btn">Start a project</button>
+  </nav>
+
+  <div class="vd-hero">
+    <div class="vd-hero-num">Day 37 / Ship69</div>
+    <div class="vd-hero-tag">Creative studio — est. 2024</div>
+    <div class="vd-hero-h">
+      We make<br>
+      things that<br>
+      <span>feel</span> right.
+    </div>
+    <div class="vd-hero-row">
+      <div class="vd-hero-sub">Void is a design and motion studio. We build brands, interfaces, and campaigns for companies that refuse to be boring.</div>
+      <div class="vd-hero-cta">
+        <button class="vd-btn-primary">See our work</button>
+        <button class="vd-btn-ghost">Our process</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="vd-ticker">
+    <div class="vd-tick-item">Brand identity</div>
+    <div class="vd-tick-item">·</div>
+    <div class="vd-tick-item">Motion design</div>
+    <div class="vd-tick-item">·</div>
+    <div class="vd-tick-item">Web design</div>
+    <div class="vd-tick-item">·</div>
+    <div class="vd-tick-item">Art direction</div>
+    <div class="vd-tick-item">·</div>
+    <div class="vd-tick-item">Campaign design</div>
+    <div class="vd-tick-item">·</div>
+    <div class="vd-tick-item">Design systems</div>
+  </div>
+
+  <div class="vd-work">
+    <div class="vd-section-label">Selected work</div>
+    <div class="vd-work-grid">
+      <div class="vd-work-item">
+        <div class="vd-work-num">001</div>
+        <div class="vd-work-title">Dusk Financial</div>
+        <div class="vd-work-cat">Brand · Web · Motion</div>
+      </div>
+      <div class="vd-work-item">
+        <div class="vd-work-num">002</div>
+        <div class="vd-work-title">Forma Health</div>
+        <div class="vd-work-cat">Identity · Campaign</div>
+      </div>
+      <div class="vd-work-item">
+        <div class="vd-work-num">003</div>
+        <div class="vd-work-title">Arc Studio</div>
+        <div class="vd-work-cat">Web · Design system</div>
+      </div>
+      <div class="vd-work-item">
+        <div class="vd-work-num">004</div>
+        <div class="vd-work-title">Nox Records</div>
+        <div class="vd-work-cat">Brand · Art direction</div>
+      </div>
+      <div class="vd-work-item">
+        <div class="vd-work-num">005</div>
+        <div class="vd-work-title">Shift Ventures</div>
+        <div class="vd-work-cat">Identity · Pitch deck</div>
+      </div>
+      <div class="vd-work-item">
+        <div class="vd-work-num">006</div>
+        <div class="vd-work-title">Pale Horse Co.</div>
+        <div class="vd-work-cat">Web · Motion · Brand</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vd-split">
+    <div class="vd-split-left">
+      <div class="vd-section-label">By the numbers</div>
+      <div class="vd-big-stat">47</div>
+      <div class="vd-stat-label">Projects shipped</div>
+      <div class="vd-big-stat">12</div>
+      <div class="vd-stat-label">Countries reached</div>
+      <div class="vd-big-stat">03</div>
+      <div class="vd-stat-label">Years running</div>
+    </div>
+    <div class="vd-split-right">
+      <div class="vd-section-label">What we do</div>
+      <div class="vd-services">
+        <div class="vd-service-row"><span class="vd-service-name">Brand identity</span><span class="vd-service-arrow">→</span></div>
+        <div class="vd-service-row"><span class="vd-service-name">Web design & build</span><span class="vd-service-arrow">→</span></div>
+        <div class="vd-service-row"><span class="vd-service-name">Motion & animation</span><span class="vd-service-arrow">→</span></div>
+        <div class="vd-service-row"><span class="vd-service-name">Art direction</span><span class="vd-service-arrow">→</span></div>
+        <div class="vd-service-row"><span class="vd-service-name">Campaign design</span><span class="vd-service-arrow">→</span></div>
+        <div class="vd-service-row"><span class="vd-service-name">Design systems</span><span class="vd-service-arrow">→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vd-marquee-wrap">
+    <div class="vd-marquee">
+      <span class="vd-marquee-item">Brand identity</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Motion design</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Web design</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Art direction</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Campaign design</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Design systems</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Brand identity</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Motion design</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Web design</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Art direction</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Campaign design</span><span class="vd-marquee-dot">·</span>
+      <span class="vd-marquee-item">Design systems</span><span class="vd-marquee-dot">·</span>
+    </div>
+  </div>
+
+  <div class="vd-cta-block">
+    <div class="vd-cta-h">Got a project?<br><span>Let's talk.</span></div>
+    <button class="vd-btn-primary" style="font-size:11px;padding:14px 28px;">hello@void.studio →</button>
+  </div>
+
+  <div class="vd-footer">
+    <div class="vd-footer-left">© Void Studio 2024 — All rights reserved</div>
+    <div class="vd-footer-right">Built by a self-taught designer · Ship69 Day 37</div>
+  </div>
+
+</div>

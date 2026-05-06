@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/void_studio_landing.html"
+    }
+  ]
+}
